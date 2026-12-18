@@ -1,0 +1,10 @@
+# An ml project: the warehouse, and the folder for each part.
+name: demo
+
+warehouse:
+  type: duckdb
+  path: data/warehouse.duckdb
+
+pipeline: ./pipeline
+predictions: ./predictions
+dashboards: ./dashboards
