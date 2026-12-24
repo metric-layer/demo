@@ -1,0 +1,6 @@
+# Optional: the order of the groups on the Metrics page. Without this file they follow by name.
+# A metric says the rest itself, where it is defined (pipeline/models/): its tag is its group
+# (tags: [customer_success] shows as Customer Success), and featured: true in its config.meta
+# bookmarks it. Reference: docs/catalog.md
+version: 1
+categories: [sales, marketing, customers, currencies]

@@ -1,0 +1,56 @@
+# A dashboard is a list of blocks, each naming metrics from pipeline/models/.
+# Save the file and the page updates. Reference: docs/dashboards.md
+version: 2
+title: Company Overview
+description: How sales are going, what they cost, and which channels bring them.
+
+filters:
+  - channel__name
+  - channel__medium
+
+dates:
+  default: last_90_days_and_next_month   # what happened, and how far ahead forecasts show
+  presets: [last_7_days, last_30_days, last_90_days, last_12_months, this_month, previous_month, year_to_date, last_4_years, all]
+grain:
+  default: day
+  options: [day, week, month, quarter, year]
+compare: previous_period
+
+blocks:
+  - stat: sales
+    sparkline: day
+  - stat: revenue
+    sparkline: day
+  - stat: marketing_cost
+    sparkline: day
+  - stat: cpa
+    sparkline: day
+  - stat: visits
+    sparkline: day
+  - stat: conversion_rate
+    sparkline: day
+  - stat: churn_rate
+    sparkline: day
+  - stat: lifetime_value
+    sparkline: day
+
+  - line: [sales, predicted_sales]
+    title: Sales
+
+  - line: cpa
+    by: channel__name
+    title: CPA by Channel
+
+  - table:
+      - {sparkline: sales, grain: day}
+      - sales
+      - revenue
+      - impressions
+      - click_through_rate
+      - visits
+      - conversion_rate
+      - marketing_cost
+      - cpa
+    by: [channel__name, channel__medium]
+    title: Channels
+    sort: -sales

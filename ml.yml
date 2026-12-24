@@ -1,9 +1,12 @@
-# An ml project: the warehouse, and the folder for each part.
-name: demo
+# An ml project: where it builds, and the folder for each part.
+version: 1
+name: "demo"
+title: "My Business"   # what people see at the top of the page
+timezone: America/Los_Angeles   # "today" for date ranges and the sample data
 
-warehouse:
+warehouse:                # the default target, called "local"
   type: duckdb
-  path: data/warehouse.duckdb
+  path: data/warehouse.duckdb   # ingested data always lives in data/raw.duckdb
 
 pipeline: ./pipeline
 predictions: ./predictions
