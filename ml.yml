@@ -1,7 +1,7 @@
 # An ml project: where it builds, and the folder for each part.
 version: 1
 name: "demo"
-title: "My Business"   # what people see at the top of the page
+title: "Demo"   # what people see at the top of the page
 timezone: America/Los_Angeles   # "today" for date ranges and the sample data
 
 warehouse:                # the default target, called "local"
